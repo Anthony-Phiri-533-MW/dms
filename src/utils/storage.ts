@@ -1,0 +1,28 @@
+const PREFIX = 'dms_'
+
+export function getItem<T>(key: string): T | null {
+  try {
+    const raw = localStorage.getItem(PREFIX + key)
+    if (!raw) return null
+    return JSON.parse(raw) as T
+  } catch {
+    return null
+  }
+}
+
+export function setItem<T>(key: string, value: T): void {
+  localStorage.setItem(PREFIX + key, JSON.stringify(value))
+}
+
+export function removeItem(key: string): void {
+  localStorage.removeItem(PREFIX + key)
+}
+
+export function clearAll(): void {
+  const keys = Object.keys(localStorage)
+  for (const key of keys) {
+    if (key.startsWith(PREFIX)) {
+      localStorage.removeItem(key)
+    }
+  }
+}
